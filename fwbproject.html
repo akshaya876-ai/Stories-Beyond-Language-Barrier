@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DreamTales</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;}
+
+body{
+background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+min-height:100vh;
+overflow-x:hidden;
+transition:0.5s;
+}
+
+.dark{
+background:#111;
+color:white;
+}
+
+nav{
+position:fixed;
+width:100%;
+top:0;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(10px);
+padding:15px;
+display:flex;
+justify-content:space-between;
+z-index:1000;
+}
+
+nav h2{color:#6b5b95;}
+
+nav button{
+padding:5px 15px;
+border:none;
+border-radius:20px;
+background:#ffb6c1;
+cursor:pointer;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:4rem;
+color:#6b5b95;
+}
+
+.glass{
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:30px;
+max-width:850px;
+margin:50px auto;
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+}
+
+select,input,button{
+padding:10px;
+margin:10px;
+border-radius:20px;
+border:1px solid #ffb6c1;
+}
+
+button{
+background:#ffb6c1;
+cursor:pointer;
+}
+
+#story{
+margin-top:20px;
+padding:20px;
+background:white;
+border-radius:20px;
+min-height:200px;
+white-space:pre-line;
+}
+
+.loader{
+display:none;
+border:6px solid #f3f3f3;
+border-top:6px solid #ff6fa5;
+border-radius:50%;
+width:40px;
+height:40px;
+animation:spin 1s linear infinite;
+margin:auto;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+.star{
+position:absolute;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+animation:float 10s infinite linear;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>DreamTales ✨</h2>
+<button onclick="toggleDark()">Dark Mode</button>
+</nav>
+
+<div class="hero">
+<h1>Create Magical Stories 🌸</h1>
+</div>
+
+<div class="glass">
+<h2>Story Generator</h2>
+
+<input type="text" id="character" placeholder="Main Character Name">
+
+<select id="genre">
+<option value="">Genre</option>
+<option>Adventure</option>
+<option>Horror</option>
+<option>Romance</option>
+<option>Comedy</option>
+</select>
+
+<select id="length">
+<option value="">Length</option>
+<option>Short</option>
+<option>Medium</option>
+<option>Long</option>
+</select>
+
+<select id="language">
+<option value="">Language</option>
+<option value="en-US">English</option>
+<option value="hi-IN">Hindi</option>
+<option value="es-ES">Spanish</option>
+<option value="fr-FR">French</option>
+</select>
+
+<br>
+<button onclick="generateStory()">Generate</button>
+<button onclick="speakStory()">🔊 Listen</button>
+<button onclick="downloadStory()">⬇ Download</button>
+
+<div class="loader" id="loader"></div>
+<div id="story"></div>
+<p id="wordCount"></p>
+
+</div>
+
+<script>
+
+// Floating stars
+for(let i=0;i<40;i++){
+let star=document.createElement("div");
+star.classList.add("star");
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+document.body.appendChild(star);
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+function generateStory(){
+const name=document.getElementById("character").value;
+const genre=document.getElementById("genre").value;
+const length=document.getElementById("length").value;
+const box=document.getElementById("story");
+const loader=document.getElementById("loader");
+
+if(!name||!genre||!length){
+box.innerText="Please fill all fields.";
+return;
+}
+
+loader.style.display="block";
+box.innerText="";
+
+setTimeout(()=>{
+loader.style.display="none";
+
+let story="";
+
+if(genre==="Adventure"){
+story=`${name} always felt the world was bigger than the small town they lived in.
+
+One quiet evening, a mysterious traveler handed ${name} an ancient compass that pointed not north, but toward destiny.
+
+Without hesitation, ${name} followed it beyond forests, across rivers, and into mountains where storms tested both strength and spirit.
+
+Along the way, strangers became allies.
+Fear became a companion.
+Doubt became a challenge to overcome.
+
+When the compass finally stopped spinning, it led to a forgotten temple carved into stone.
+
+Inside, there was no gold.
+No treasure chest.
+Only a mirror.
+
+And in that reflection, ${name} saw courage, resilience, and growth.
+
+The true treasure was transformation.
+
+From that day on, ${name} understood —
+the bravest journeys are the ones within.`;
+}
+
+if(genre==="Horror"){
+story=`The old house had stood empty for years before ${name} moved in.
+
+The first night was silent.
+
+The second night, footsteps echoed in empty hallways.
+
+By the third night, whispers began calling ${name}'s name.
+
+Doors creaked open.
+Mirrors reflected shadows that were not there.
+
+Instead of fleeing, ${name} searched for answers and uncovered a hidden journal describing a restless spirit tied to regret.
+
+One storm-filled night, the presence appeared.
+
+Cold air wrapped around the room.
+
+“I forgive you,” ${name} whispered into the darkness.
+
+And just like that, the whispers stopped.
+
+Some say fear feeds on avoidance.
+Others say courage breaks its hold.
+
+The house never made another sound again.`;
+}
+
+if(genre==="Romance"){
+story=`${name} never expected love to arrive on an ordinary afternoon.
+
+It started with a smile.
+Then a conversation.
+Then endless laughter beneath city lights.
+
+But life introduced distance, testing what felt unbreakable.
+
+Letters replaced touch.
+Memories replaced presence.
+
+Yet instead of fading, love deepened.
+
+One winter evening, in a crowded station, fate reunited them.
+
+No grand speeches were needed.
+
+Sometimes love survives not because it is easy —
+but because it is chosen, every single day.`;
+}
+
+if(genre==="Comedy"){
+story=`${name}'s life was normal — until animals started offering life advice.
+
+The cat judged fashion choices.
+The dog gave motivational speeches.
+A squirrel insisted on better financial planning.
+
+At first, ${name} panicked.
+
+But soon, the absurdity became hilarious.
+
+With encouragement from a sarcastic parrot, ${name} entered a comedy competition.
+
+The audience roared with laughter as ${name} shared the ridiculous truth.
+
+In the end, ${name} realized —
+life doesn’t need to make sense to be wonderful.`;
+}
+
+// Length adjustment
+if(length==="Short"){
+story = story.split("\n").slice(0,5).join("\n");
+}
+
+if(length==="Long"){
+story += `
+
+Years passed, but the experience shaped every decision ${name} made.
+
+Whenever fear appeared, ${name} remembered that defining moment —
+the day everything changed.
+
+And so the story never truly ended.
+
+Because growth is not a chapter.
+
+It is a lifetime journey.`;
+}
+
+typeEffect(story);
+
+},1500);
+}
+
+function typeEffect(text){
+let i=0;
+const box=document.getElementById("story");
+box.innerHTML="";
+function typing(){
+if(i<text.length){
+box.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,15);
+}
+document.getElementById("wordCount").innerText="Word Count: "+text.split(" ").length;
+}
+typing();
+}
+
+function speakStory(){
+const text=document.getElementById("story").innerText;
+const lang=document.getElementById("language").value;
+if(!text)return;
+const speech=new SpeechSynthesisUtterance(text);
+speech.lang=lang;
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(speech);
+}
+
+function downloadStory(){
+const text=document.getElementById("story").innerText;
+const blob=new Blob([text],{type:"text/plain"});
+const link=document.createElement("a");
+link.href=URL.createObjectURL(blob);
+link.download="DreamTale.txt";
+link.click();
+}
+
+</script>
+
+</body>
+</html>
